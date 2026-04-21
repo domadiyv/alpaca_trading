@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alpaca-bot"
+version = "0.1.0"
+description = "Scalable Alpaca trading scaffold with pluggable strategies, backtest + live-paper runners."
+requires-python = ">=3.10"
+dependencies = [
+    "alpaca-py>=0.33",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "apscheduler>=3.10",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "structlog>=24.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+alpaca-backtest = "alpaca_bot.cli:backtest"
+alpaca-paper = "alpaca_bot.cli:paper"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

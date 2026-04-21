@@ -1,0 +1,12 @@
+name: sma_crossover
+params:
+  fast: 10
+  slow: 30
+  notional: 1000
+  asset_class: equity
+
+symbols:
+  - SPY
+  - AAPL
+
+timeframe: 1Day
